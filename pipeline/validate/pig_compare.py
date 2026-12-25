@@ -121,10 +121,11 @@ def compare(trial):
         st = stats(ours[:n], v)
         if st is None:
           continue
-        sign = 1.0
+        sign, same = 1.0, dict(offset_same_sign=st["offset"], r_same_sign=st["r"])  # Vicon's sign as stored
         if st["r"] < 0:  # Vicon's axis points the other way for this joint
           sign, st = -1.0, stats(ours[:n], -v)
         st["vicon_sign"] = sign
+        st.update(same)
         out[f"{name} moment {S}"] = st
     from mocap2myo.kinetics import lowpass
     for side, S in (("l", "L"), ("r", "R")):

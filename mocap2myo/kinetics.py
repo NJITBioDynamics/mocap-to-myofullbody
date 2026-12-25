@@ -226,7 +226,7 @@ class Kinetics:
     return dict(C=C, R=R, P=P, Fr=Fr, Ax=Ax, palm=palm, sole=sole)
 
   def solve(self, K, rate, scale, body_kg, extra_kg=None, loads=(), floor_z=None, lp_hz=6.0, plates=None,
-            legs=True, split="lever", mass_factor=None):
+            legs=True, split="lever", mass_factor=None, plate_foot="clear"):
     """K: self.kinematics(Q) for IK qpos Q in model units (the model is uniformly `scale` x
     the subject; a model scaled to the subject segment by segment, mocap2myo.scaling, has
     scale 1). Masses: the model's mass distribution at body_kg.
@@ -236,7 +236,7 @@ class Kinetics:
     the model's soles see it; default: the lowest sole point of either foot within +-1.5 s
     (floors differ by 1-2 cm between areas, and the soles sit a shoe sole above the real
     floor). mass_factor (optional) [nbody]: on the model's body masses and inertias, keeping
-    their total (bsip_factors: de Leva's segment masses)."""
+    their total (bsip_factors: de Leva's segment masses). plate_foot: feet_from_plates."""
     m = self.m
     k = 1.0 / scale
     mu = body_kg / float(m.body_subtreemass[0])
@@ -286,7 +286,8 @@ class Kinetics:
       source = np.zeros((T, 2), np.int8)  # 0 estimated (split), 1 measured, 2 remainder
       if plates is not None:
         foot_F, foot_cop, foot_free, source, contact = feet_from_plates(
-          plates, foot_F, foot_cop, foot_free, contact, sole, self.sole, F, M, floor_z)
+          plates, foot_F, foot_cop, foot_free, contact, sole, self.sole, F, M, floor_z,
+          plate_foot=plate_foot)
         out.update(plates_check(plates, contact, source, F))
       out.update(foot_share=share, foot_cop=foot_cop, foot_contact=contact, foot_force=foot_F,
                  foot_free=foot_free, foot_source=source)
@@ -399,7 +400,7 @@ class Kinetics:
 
 
 def feet_from_plates(plates, foot_F, foot_cop, foot_free, contact, sole, sole_idx, F, M, floor_z,
-                     on_plate=0.25, min_fz=20.0, above=0.10):
+                     on_plate=0.25, min_fz=20.0, above=0.10, plate_foot="clear"):
   """Measured ground reactions where the feet are on force plates.
 
   plates: dict(force [T, P, 3] N on the body, cop [T, P, 3] m, free [T, P] N m) in the same world
@@ -411,7 +412,14 @@ def feet_from_plates(plates, foot_F, foot_cop, foot_free, contact, sole, sole_id
   plates (source 1). If only one foot is measured and the other is also on the ground, the
   other carries the rest of the total ground reaction from the whole-body dynamics (source 2),
   at the centre of pressure that balances the moments. Elsewhere the estimate stays (0).
+
+  plate_foot: a plate both feet are near: "clear" leaves it out; "contact" gives it to the foot on the ground when
+  the kinematics (contact) have only one there: in midstance the other foot swings past low and close, and the
+  estimate in between, with its own centre of pressure, makes the leg moments step twice per stance.
   """
+  if plate_foot not in ("clear", "contact"):
+    raise ValueError(f"plate_foot={plate_foot!r}: expected clear or contact")
+  down = contact.copy()  # by the kinematics alone
   T = len(F)
   foot_F, foot_cop, foot_free, contact = foot_F.copy(), foot_cop.copy(), foot_free.copy(), contact.copy()
   source = np.zeros((T, 2), np.int8)
@@ -429,6 +437,8 @@ def feet_from_plates(plates, foot_F, foot_cop, foot_free, contact, sole, sole_id
       d = np.linalg.norm(centre[t, :, :2] - pc[t, p, :2], axis=1)
       # the plate, not the kinematics, says which foot is down
       near = [i for i in range(2) if d[i] < on_plate and abs(low[t, i] - pc[t, p, 2]) < above]
+      if len(near) == 2 and plate_foot == "contact" and down[t].sum() == 1:
+        near = [int(down[t].argmax())]
       if len(near) != 1:
         continue
       a = acc[near[0]]

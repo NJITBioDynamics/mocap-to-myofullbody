@@ -173,7 +173,9 @@ def run(trial):
     more["bsip"] = json.dumps(info)
   out = KIN.solve(kin, rate, scale, body, {carried_body(KIN.m, KIN): extra} if extra > 0 else None,
                   loads, lp_hz=config.KIN_LOWPASS_HZ, plates=force_plates(trial, len(Q), rate),
-                  split=config.KIN_SPLIT, mass_factor=mf)
+                  split=config.KIN_SPLIT, mass_factor=mf, plate_foot=config.KIN_PLATE_FOOT)
+  if config.KIN_PLATE_FOOT != "clear":
+    out["plate_foot"] = config.KIN_PLATE_FOOT
   out.update(more)
   out["unsolved"] = bad
   out["uncertain"] = out.get("uncertain", np.zeros(len(Q), bool)) | bad
