@@ -619,6 +619,10 @@ if not KIN_LOWPASS_HZ > 0:
 # moments around heel strike (Kristianslund et al. 2012, J Biomech 45:666). "0": the plates
 # unfiltered (as before; for comparison)
 KIN_FILTER_PLATES = _flag("M2M_KIN_FILTER_PLATES", "1")
+# a force plate both feet are near (mocap2myo.kinetics.feet_from_plates): "clear" = not used, the feet's forces are
+# estimated; "contact" = it belongs to the only foot on the ground, if there is one. With "clear" the leg moments can
+# step in midstance, where the other foot swings past and the force changes between measured and estimated
+KIN_PLATE_FOOT = _choice("M2M_KIN_PLATE_FOOT", "clear", ("clear", "contact"))
 # the ground reaction shared between the feet off the plates (mocap2myo.kinetics
 # Kinetics.ground_split): "lever" = the lever rule along the line between the feet, every
 # component in the vertical's proportion; "vpp" = graded sole contact (a heel landing fast

@@ -51,6 +51,7 @@ Every `M2M_*` setting and `IK_WORKERS` is read in `pipeline/config.py`; `MYOFULL
 | `M2M_SCALE`, `M2M_SCALE_UNIFORM` | `uniform`, (none) | `segments`: each segment scaled to the subject from the static trial (one model per subject); groups kept uniform |
 | `M2M_CONF_DIR`, `M2M_CONF_STEP_S` | `ik/confidence/`, `0.04` | per-joint confidence of the IK (`pipeline/confidence.py`) and its time step |
 | `M2M_KIN_FILTER_PLATES` | `1` | force plates low-passed like the motion (Kristianslund et al. 2012) |
+| `M2M_KIN_PLATE_FOOT` | `clear` | a force plate both feet are near: `clear` = not used (estimated forces), `contact` = it belongs to the only foot on the ground. Use `contact` if the leg moments step in midstance, where the other foot swings past |
 | `M2M_KIN_SPLIT` | `lever` | double support off the plates: `lever` rule, or `vpp` (contact detection and the virtual pivot point) |
 | `M2M_KIN_BSIP` | `deleva` | segment masses: `deleva` (de Leva 1996), `dempster` (Dempster / Winter), `model` |
 | `M2M_BODY_MASS` | `plates` | body mass of the inverse dynamics: `plates` (the static trial's force plates when they read within 0.8-1.25 of the table) or `table` (always the anthropometrics) |

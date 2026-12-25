@@ -29,7 +29,7 @@ def test_tables_sum_to_100():
     assert total == pytest.approx(100.0, abs=0.05)
 
 
-def _feet_case(foot_r_z):
+def _feet_case(foot_r_z, down=(False, False), **kw):
   """One loaded plate at z = 0.3 (a stair step) under the left foot; the right foot is 0.1 m
   away horizontally at height foot_r_z."""
   T = 1
@@ -40,8 +40,8 @@ def _feet_case(foot_r_z):
   plates = dict(force=np.array([[[0.0, 0.0, 600.0]]]), cop=np.array([[[0.02, 0.0, 0.3]]]),
                 free=np.zeros((T, 1)))
   z2 = np.zeros((T, 2, 3))
-  return kinetics.feet_from_plates(plates, z2, z2, np.zeros((T, 2)), np.zeros((T, 2), bool), sole, idx,
-                                   np.array([[0.0, 0.0, 600.0]]), np.zeros((T, 3)), np.array([0.3]))
+  return kinetics.feet_from_plates(plates, z2, z2, np.zeros((T, 2)), np.array([down]), sole, idx,
+                                   np.array([[0.0, 0.0, 600.0]]), np.zeros((T, 3)), np.array([0.3]), **kw)
 
 
 @pytest.mark.parametrize("z", [0.62, 0.0])  # swinging over the step / on the step below
@@ -53,3 +53,13 @@ def test_plate_goes_to_the_foot_on_it(z):
 def test_both_feet_on_the_plate_is_ambiguous():
   _, _, _, source, _ = _feet_case(0.3)
   assert source[0].tolist() == [0, 0]
+
+
+@pytest.mark.parametrize("down, kw, want", [
+  ((True, False), {}, [0, 0]),                          # the default leaves the plate out
+  ((True, False), {"plate_foot": "contact"}, [1, 0]),   # midstance: the right foot swings past
+  ((False, True), {"plate_foot": "contact"}, [0, 1]),
+  ((True, True), {"plate_foot": "contact"}, [0, 0])])   # both stand on it: still ambiguous
+def test_plate_near_both_feet(down, kw, want):
+  foot_F, _, _, source, _ = _feet_case(0.33, down, **kw)
+  assert source[0].tolist() == want and foot_F[0, :, 2].tolist() == [600.0 * x for x in want]
