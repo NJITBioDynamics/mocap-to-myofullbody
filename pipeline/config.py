@@ -544,6 +544,11 @@ IK_RECOVER_GIVEN = "M2M_IK_RECOVER" in os.environ or "M2M_IK_RECOVER" in _PROFIL
 # pose jumps with 10 cm instead of 24 with 6 cm
 IK_RECOVER_DIST = float(_env("M2M_IK_RECOVER_DIST", 0.10))
 IK_ANKLE_SMOOTH = float(_env("M2M_IK_ANKLE_SMOOTH", 0.08))
+# how hard (per m) a foot in stance is locked where it touched down (ik.ik_trial w_anchor). At 3 the lock
+# outweighs the foot markers: in fast walking the ankle and subtalar joints left their markers during
+# stance and snapped back at the speed limit when the foot lifted. Lower values follow the markers more,
+# 0 = no lock (the foot may slide a little)
+IK_ANCHOR_W = float(_env("M2M_IK_ANCHOR_W", 3.0))
 IK_CHART_SWITCH = _flag("M2M_IK_CHART_SWITCH", "0")  # the shoulder chart switch (ik.CHART_TOL; CPU and GPU IK)
 IK_FLOOR = _choice("M2M_IK_FLOOR", "first", ("first", "trial"))  # the IK's floor (ik.FLOOR_DEADBAND)
 IK_GPU_RECOVER = _flag("M2M_IK_GPU_RECOVER", "0")  # the GPU IK's tracking-loss recovery (ik_gpu.ik_trials_gpu)

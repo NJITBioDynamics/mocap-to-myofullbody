@@ -151,7 +151,7 @@ class Tracker:
       if r0[t] >= 0:
         p = self.fp[r0[t], i]
         anchors[i] = np.r_[p[:2], max(p[2], self.floor)]
-    return dict(floor=self.floor, anchors=anchors, w_floor=10.0, w_anchor=3.0,
+    return dict(floor=self.floor, anchors=anchors, w_floor=10.0, w_anchor=self.a.get("w_anchor", 3.0),
                 centroid=self.a["anchor_centroid"], max_step=15.0 / self.rate)
 
   def smooth_at(self, xs):

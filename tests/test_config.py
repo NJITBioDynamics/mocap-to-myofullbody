@@ -48,3 +48,17 @@ def test_anthropometrics_csv_headers(tmp_path):
   assert r.returncode == 0, r.stderr
   assert "{'S01': {'height_cm': 175.0, 'mass_kg': 70.0}}" in r.stdout  # S02's blank cells: not given yet
   assert "'S01': 'f'" in r.stdout and "'S02': 'm'" in r.stdout
+
+
+@pytest.mark.parametrize("given, want", [(None, 3.0), ("0.5", 0.5), ("0", 0.0)])
+def test_anchor_weight(given, want):
+  """M2M_IK_ANCHOR_W reaches the tracking IK and the post step; unset, the lock is as before."""
+  env = {k: v for k, v in os.environ.items() if not k.startswith("M2M_")}
+  if given is not None:
+    env["M2M_IK_ANCHOR_W"] = given
+  code = ("import numpy as np; from pipeline import solve_ik; from mocap2myo import postik; "
+          "a = solve_ik.track_args(); t = postik.Tracker.__new__(postik.Tracker); "
+          "t.a, t.run0, t.floor, t.rate = a, {}, 0.0, 100.0; print(a['w_anchor'], t.contact(0)['w_anchor'])")
+  r = subprocess.run([sys.executable, "-c", code], cwd=REPO, env=env, capture_output=True, text=True)
+  assert r.returncode == 0, r.stderr
+  assert [float(x) for x in r.stdout.split()[-2:]] == [want, want]
