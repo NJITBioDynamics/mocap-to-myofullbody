@@ -25,8 +25,8 @@ The scale factors are used as they are in `reference/`; `scale_factors/compute.s
 Columns of the evidence (kg; no header): subject, recorded, static trial's plates summed, those of them over 10 kg, the
 largest plate, walking (median of the 3 highest single-leg stances), the range of those 3, number of stances.
 
-Body mass: the static trial's plates where they read within 5 % of the recorded mass (166 subjects); the recorded mass where
-there are no static plate data (9); 13 decided one by one (`MANUAL` in `set_masses.py`). Least certain: TVC17 (from walking
+Body mass: the static trial's plates where they read within 5 % of the recorded mass (165 subjects); the recorded mass where
+there are no static plate data (9); 14 decided one by one (`MANUAL` in `set_masses.py`). Least certain: TVC17 (from walking
 only) and TVC23 (recorded, unchecked).
 
 To make the evidence again: `run.sh`'s settings with `datasets/vancriekinge2023_anthropometrics.csv` as

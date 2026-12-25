@@ -16,7 +16,8 @@
 # Static trials: the walking trials' knee markers are not the static's (Plug-in-Gait's knee alignment
 # device, KAD): static_exclude below. Six statics are another subject's file (byte-identical to the
 # static in the neighbouring folder, whose walking trials it fits: SUBJ10/11, 44/45, 57/58, 67/68/69,
-# 119/120) and SUBJ100's has no pelvis markers: those subjects calibrate without a static (static_regex). The subjects' standing
+# 119/120), SUBJ66's is a shorter person's (knee to ankle marker 363 mm, 488 mm in SUBJ66's walking; within about
+# 1 mm of SUBJ67's walking at the shanks and feet) and SUBJ100's has no pelvis markers: those subjects calibrate without a static (static_regex). The subjects' standing
 # pose is the static's Plug-in-Gait angles (static_pose): stroke survivors and older adults do not
 # stand upright.
 name = "vancriekinge2023_sacr"
@@ -46,7 +47,7 @@ trial_name = "{subject}_{k}"
 trial_glob = "SUBJ*_*"
 subject_sep = "_"
 raw_static = "138_HealthyPiG_10.05/SUBJ*/*.c3d"
-static_regex = '138_HealthyPiG_10\.05/(?P<subject>SUBJ(?!(11|45|58|67|69|100)/)(0[1-9]|[1-9]\d|10\d|11[0-7]))/SUBJ\d+ \(0\)\.c3d'
+static_regex = '138_HealthyPiG_10\.05/(?P<subject>SUBJ(?!(11|45|58|66|67|69|100)/)(0[1-9]|[1-9]\d|10\d|11[0-7]))/SUBJ\d+ \(0\)\.c3d'
 static_name = "{subject}_static"
 
 [subjects]

@@ -5,6 +5,7 @@ X = os.path.dirname(os.path.abspath(__file__))
 C = os.path.join(X, "..", "..", "..")
 MANUAL = {  # subject: (kg, why); columns of mass_evidence.csv
   "SUBJ46": (86.1, "static plate; walking 87.5; the recorded 58.9 is a Nexus session template's value"),
+  "SUBJ66": (80.1, "recorded: the static trial is another person's; walking 81.5"),
   "TVC05": (61.3, "static plate; walking 59.4"), "TVC14": (69.6, "static plate; walking 72.6"),
   "TVC28": (88.5, "static plate; walking 87.1"), "TVC46": (64.2, "static plate; walking 63.8"),
   "TVC53": (57.8, "static plates; walking 56.8"), "TVC57": (95.3, "static plate; walking 95.5"),

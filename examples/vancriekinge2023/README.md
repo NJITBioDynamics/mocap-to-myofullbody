@@ -19,7 +19,8 @@ Dataset specifics:
   (Supplementary Table 1 is in another order), SUBJ75 corrected; stroke from Supplementary Table 2.
 - Static pose = the hip and knee flexion Vicon measured in the static trial (`static_pose = "c3d"`; stroke survivors
   do not stand upright); the static's knee markers (knee alignment device) are left out. Copied statics (SUBJ11, 45,
-  58, 67, 69, 120) and SUBJ100's are not used.
+  58, 67, 69, 120), SUBJ66's (another, shorter person's, probably SUBJ67; found later: earlier results used it) and SUBJ100's
+  are not used.
 
 | Script | |
 |---|---|
