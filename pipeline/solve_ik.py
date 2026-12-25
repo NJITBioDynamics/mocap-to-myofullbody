@@ -365,7 +365,7 @@ def track_args():
   return dict(contact=True, outlier=TRACK_OUTLIER or None, mtp_prior=MTP_PRIOR,
               anchor_centroid=ANCHOR_CENTROID, pelvis_gap=PELVIS_GAP, robust=ROBUST or None,
               root_init=ROOT_INIT, smooth=config.IK_SMOOTH, ankle_smooth=config.IK_ANKLE_SMOOTH,
-              recover=config.IK_RECOVER, recover_dist=config.IK_RECOVER_DIST,
+              w_anchor=config.IK_ANCHOR_W, recover=config.IK_RECOVER, recover_dist=config.IK_RECOVER_DIST,
               chart_switch=config.IK_CHART_SWITCH, floor=config.IK_FLOOR)
 
 
@@ -382,6 +382,8 @@ def save(t, mm, active, Q, E, device="cpu", recover=None):
     extra["scale_mode"] = config.SCALE
   if config.IK_CHART_SWITCH:
     extra["chart_switch"] = True
+  if config.IK_ANCHOR_W != 3.0:
+    extra["w_anchor"] = config.IK_ANCHOR_W
   if config.IK_FLOOR != "first":
     extra["floor_mode"] = config.IK_FLOOR
   solved = ~np.isnan(E).all(1)  # ik_trial leaves the error of unsolved frames all NaN

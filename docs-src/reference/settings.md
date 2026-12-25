@@ -35,6 +35,7 @@ Every `M2M_*` setting and `IK_WORKERS` is read in `pipeline/config.py`; `MYOFULL
 | `M2M_SEX_COLUMN` | (none) | a column of the anthropometrics CSV with each subject's sex (`m` / `f`), for the segment-mass table |
 | `M2M_GAP_FILL`, `M2M_MAX_GAP_S` | `spline`, `0.2` | short marker gaps: cubic spline (or `linear`) up to this many seconds ({doc}`../pipeline/gap-filling`) |
 | `M2M_IK_SMOOTH`, `M2M_IK_ANKLE_SMOOTH` | `0.05`, `0.08` | frame-to-frame smoothing per frame at 100 Hz: most joints, and the ankle and subtalar joints |
+| `M2M_IK_ANCHOR_W` | `3` | how hard (per m) a stance foot is locked where it touched down. If the ankle jumps at foot-off, lower it (`0.5`) or turn the lock off (`0`): the feet then follow their markers and may slide a little |
 | `M2M_CALIB_MID_STANCE` | `1` | a subject without a static trial or any standing: calibrate the feet on mid-stance frames, one foot flat ({ref}`no-standing`) |
 | `M2M_IK_RECOVER`, `M2M_IK_RECOVER_DIST` | `1`, `0.10` | a frame leaving 2+ markers more than this far (m) off is solved again from scratch (the CPU IK's; the GPU IK has its own, `M2M_IK_GPU_RECOVER`; {ref}`recovery`) |
 | `M2M_CALIB_MAX_TRIALS`, `M2M_CALIB_UPRIGHT` | `0`, `0` | calibrate each subject on at most this many of its trials (a fixed random subset; `0` = all), for subjects with hundreds of trials; `1`: draw that subset from the upright trials (hip markers above 0.45 x height in 80 % of the frames; needs the hip joint centre and lateral knee markers of `soma_bvh`) |
