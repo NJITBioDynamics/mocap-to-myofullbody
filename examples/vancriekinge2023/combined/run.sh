@@ -11,6 +11,7 @@ PY=${PY:-$C/.venv/bin/python}
 for v in $(compgen -e M2M_ || true); do unset "$v"; done   # only the settings below
 export PYTHONPATH=$C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export M2M_MODEL=myofullbody M2M_POST=1 M2M_SCALE=segments M2M_MODEL_MASS=subject M2M_BODY_MASS=table
+export M2M_IK_ANCHOR_W=0.5   # a weaker stance-foot lock: at the default 3 the ankle jumps at foot-off
 cd "$C"
 mkdir -p "$OUT/myofullbody"; ln -s "$RAW" "$OUT/raw"; cp "$X/body_mass.csv" "$OUT/anthropometrics.csv"
 for g in sacr psis; do
@@ -18,6 +19,8 @@ for g in sacr psis; do
   P=(--dataset "$M2M_DATASET" --root "$M2M_ROOT")
   mkdir -p "$OUT/$g/ik"; cp scale_factors/reference/*_scale.json "$OUT/$g/ik/"   # used as they are, not computed again
   "$PY" -m mocap2myo.cli run "${P[@]}" --muscles --workers "$W"
+  T=$("$PY" "$X/fill_frames.py")   # a frame without moments (SUBJ85_4): filled, its muscles solved
+  [ -z "$T" ] || "$PY" -m mocap2myo.cli run "${P[@]}" --only muscles --muscles --workers "$W" $T
   "$PY" pipeline/validate/pig_compare.py
   "$PY" -m mocap2myo.cli export subjects "$OUT/$g/export" "${P[@]}"
   "$PY" "$X/package.py" "$OUT/myofullbody"

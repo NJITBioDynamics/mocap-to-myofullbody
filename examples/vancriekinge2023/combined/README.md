@@ -9,6 +9,7 @@ walking trials' motions, joint moments and muscle forces on them.
 RAW is the C3D release, with `138_HealthyPiG_10.05/` and `50_StrokePiG/` directly in it; OUT a new folder. The result is
 `OUT/myofullbody/<subject>/` (`model.xml`, `scale.json`, `markers.csv`, one `<trial>.npz` per trial), with `trials.csv` (quality
 grades), `summary.txt` (against Plug-in-Gait) and `verify.txt` (checks). `OUT/sacr/` and `OUT/psis/` are working files.
+`run.sh` sets a weaker stance-foot lock than the default (`M2M_IK_ANCHOR_W=0.5`): at 3 the ankle jumped at foot-off in 66 trials.
 The scale factors are used as they are in `reference/`; `scale_factors/compute.sh` computes them again.
 
 | | |
@@ -18,6 +19,7 @@ The scale factors are used as they are in `reference/`; `scale_factors/compute.s
 | `mass_evidence_{sacr,psis}.csv` | the evidence per subject, columns below |
 | `body_mass_table.py` | makes the evidence of one group, after a kinetics run with the recorded masses |
 | `run.sh` | the whole run |
+| `fill_frames.py` | fills the one frame without moments (SUBJ85_4, frame 312, unusable forces) from the frames beside it |
 | `package.py`, `trials.py`, `summary.py`, `verify.py` | its last steps |
 
 Columns of the evidence (kg; no header): subject, recorded, static trial's plates summed, those of them over 10 kg, the
