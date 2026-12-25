@@ -57,6 +57,8 @@ It compares the models, every array of every trial, and the grades, and ends wit
 On 2026-12-25 these steps, from a new clone and the unpacked archives, gave all 600 trials bit for bit, the same 188 models and the same grades
 (on the machine that made the original). The checksums of the files need not match: the same model can be written with small
 differences in the text.
+After that, only the use of the force plates changed (`M2M_KIN_PLATE_FOOT`, moments and muscles of all trials); the whole recipe was then repeated for 4 subjects
+(SUBJ01, 66, 85, TVC58), again bit for bit. Compare with a package whose README mentions that setting.
 On another processor the last digits may differ; the script lists the largest difference of each quantity, and its limits
 are in `LIMIT` at its top. A few trials close to a limit may then change grade.
 
@@ -65,6 +67,10 @@ are in `LIMIT` at its top. A few trials close to a limit may then change grade.
     $P ../Gait-138A-50S_models/load_example.py SUBJ01 SUBJ01_1 --view    # play one trial
     $P $X/review_failed.py ../results                                    # list the failed trials
     $P $X/review_failed.py ../results SUBJ108_2                          # play one around its problem
+
+    uv pip install matplotlib                                            # only for the plots
+    $P $X/plot_moments.py ../results                                     # moments against Plug-in-Gait's: ../results/plots/
+    $P $X/plot_moments.py ../results SUBJ01_1                            # the same for one trial, over time
 
 What the files contain, which trials to use for what, and the limits: the package's `README.md` (`share/README.md` here).
 
@@ -86,6 +92,7 @@ All are in `run.sh`. Leaving one out gives plausible but different results.
 | `M2M_SCALE=segments` | each segment's own scale factors, not one from body height |
 | `M2M_BODY_MASS=table`, `M2M_MODEL_MASS=subject` | the masses of `body_mass.csv`, in the models and the moments |
 | `M2M_IK_ANCHOR_W=0.5` | a weaker stance-foot lock. At the default, 3, the ankle jumps at foot-off in 66 trials |
+| `M2M_KIN_PLATE_FOOT=contact` | a force plate belongs to the standing foot also while the other swings past. At the default, `clear`, the leg moments step in midstance, and a foot on two plates can lose the force of one |
 | `M2M_POST=1` | the stage after the inverse kinematics: continuous shoulder angles, floor repair |
 
 Two exceptions are built in: SUBJ66's standing trial is another person's and is not used (`static_regex` in the profile), and frame

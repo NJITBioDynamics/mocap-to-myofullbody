@@ -1,4 +1,5 @@
-"""Medians against Plug-in-Gait as in the VanCriekinge2023 set's RESULTS.md, and the quality grades.
+"""Medians against Plug-in-Gait as in the VanCriekinge2023 set's RESULTS.md, and the quality grades. Moments: with
+one sign for all trials (pig_compare.py turns Plug-in-Gait's where a trial correlates negatively).
   python summary.py RESULTS"""
 import json, os, sys
 import numpy as np
@@ -10,7 +11,7 @@ for g in ("sacr", "psis"):
   for t, d in json.load(open(f"{R}/{g}/kin/pig_compare.json"))["per_trial"].items():
     for q, x in d.items():
       if isinstance(x, dict) and "offset" in x and q[-2:] in (" L", " R"):
-        off[(grp(t), q[:-2])][t.split("_")[0]].append(x["offset"]); r[(grp(t), q[:-2])].append(x["r"])
+        off[(grp(t), q[:-2])][t.split("_")[0]].append(x.get("offset_same_sign", x["offset"])); r[(grp(t), q[:-2])].append(x.get("r_same_sign", x["r"]))
   for t, d in json.load(open(f"{R}/{g}/ik/report.json")).items():
     G = d.get("grades", {}); v = G.values()
     qa[(grp(t), "FAIL" if "FAIL" in v else "WARN" if "WARN" in v else "PASS")] += 1

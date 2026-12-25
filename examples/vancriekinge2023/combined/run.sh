@@ -12,6 +12,7 @@ for v in $(compgen -e M2M_ || true); do unset "$v"; done   # only the settings b
 export PYTHONPATH=$C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export M2M_MODEL=myofullbody M2M_POST=1 M2M_SCALE=segments M2M_MODEL_MASS=subject M2M_BODY_MASS=table
 export M2M_IK_ANCHOR_W=0.5   # a weaker stance-foot lock: at the default 3 the ankle jumps at foot-off
+export M2M_KIN_PLATE_FOOT=contact   # midstance: the plate is the standing foot's, though the other swings past close by
 cd "$C"
 mkdir -p "$OUT/myofullbody"; ln -s "$RAW" "$OUT/raw"; cp "$X/body_mass.csv" "$OUT/anthropometrics.csv"
 for g in sacr psis; do

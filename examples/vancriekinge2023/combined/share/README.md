@@ -73,7 +73,7 @@ Suggested use:
   the arms or trunk (mostly a few frames where an arm joint jumps; the walking trials have no upper-arm or forearm
   markers, so little fixes the arm's rotation).
 - **Leg moments, ground forces, leg muscles:** also leave out `force_problem` trials, and use only frames where that foot's
-  `on_plate` is true **and** `moment_uncertain` is false (about a quarter of the frames). `moment_uncertain` alone is not enough: while both feet
+  `on_plate` is true **and** `moment_uncertain` is false (over a quarter of the frames). `moment_uncertain` alone is not enough: while both feet
   share the load the split between them is estimated, and hip moments can spike there. See `joint_moment` in
   `load_example.py`.
 - **Simulation or training on whole motions:** PASS trials.
@@ -96,11 +96,16 @@ recorded height may be wrong as well.
 - Mass: body mass divided over the segments after de Leva 1996, by sex.
 - Motion: inverse kinematics on the markers. Moments: inverse dynamics with the force plates. Muscles: static optimisation.
 - Code: https://github.com/NJITBioDynamics/mocap-to-myofullbody, branch `vancriekinge2023`,
-  `examples/vancriekinge2023/combined/run.sh`, commit `35918b6`, with `M2M_IK_ANCHOR_W=0.5`: a weaker
-  lock on the standing foot. The default (3) made the ankle jump at foot-off in 66 trials. With 0.5 the heel slides a few mm more in stance.
+  `examples/vancriekinge2023/combined/run.sh`, which sets everything (steps: `REPRODUCE.md` there). `M2M_IK_ANCHOR_W=0.5` is a weaker
+  lock on the standing foot: the default (3) made the ankle jump at foot-off in 66 trials; with 0.5 the heel slides a few mm more in stance.
+  `M2M_KIN_PLATE_FOOT=contact` gives a force plate to the standing foot also while the other foot swings past close by.
+- Changed 2026-12-25: `moments`, `grf`, `cop`, `on_plate`, `moment_uncertain` and the muscle results. Earlier copies of this package lack that second
+  setting: their leg moments step in midstance, and where a foot stood on two plates (2391 frames) part of its force is missing.
+  Angles, models and grades are the same.
 
 Against the dataset's own Plug-in-Gait results (median offset, able-bodied / stroke): hip flexion 5.7 / 7.5 deg, knee flexion
-3.1 / 4.5, ankle 3.5 / 3.9; hip extension moment 14.3 / 11.8 N m, knee 5.2 / 6.4, ankle 6.2 / 5.1.
+3.1 / 4.5, ankle 3.5 / 3.9; hip extension moment 16.3 / 14.7 N m, knee 5.2 / 9.4, ankle 6.3 / 5.4.
+The hip moment is shifted towards extension through most of stance.
 
 ## Limits
 
