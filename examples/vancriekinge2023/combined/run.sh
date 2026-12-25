@@ -28,5 +28,6 @@ for g in sacr psis; do
 done
 unset M2M_DATASET M2M_ROOT
 "$PY" "$X/trials.py" "$OUT"
+"$PY" "$X/failed_trials.py" "$OUT"
 "$PY" "$X/summary.py" "$OUT" | tee "$OUT/summary.txt"
 "$PY" "$X/verify.py" "$OUT" | tee "$OUT/verify.txt"

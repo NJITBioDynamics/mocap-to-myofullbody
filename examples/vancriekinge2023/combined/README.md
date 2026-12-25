@@ -1,7 +1,7 @@
 # Combined models: each subject's segment lengths and body mass
 
 MyoFullBody models with the per-segment lengths of `scale_factors/reference/` and each subject's body mass, and the 600
-walking trials' motions, joint moments and muscle forces on them.
+walking trials' motions, joint moments and muscle forces on them. **To reproduce everything, step by step: [REPRODUCE.md](REPRODUCE.md).**
 
     uv venv --python 3.10 .venv && uv pip install -r scale_factors/requirements.txt && uv pip install --no-deps -e .
     examples/vancriekinge2023/combined/run.sh RAW OUT [WORKERS]      # from the repository's root
@@ -20,7 +20,10 @@ The scale factors are used as they are in `reference/`; `scale_factors/compute.s
 | `body_mass_table.py` | makes the evidence of one group, after a kinetics run with the recorded masses |
 | `run.sh` | the whole run |
 | `fill_frames.py` | fills the one frame without moments (SUBJ85_4, frame 312, unusable forces) from the frames beside it |
-| `package.py`, `trials.py`, `summary.py`, `verify.py` | its last steps |
+| `package.py`, `trials.py`, `failed_trials.py`, `summary.py`, `verify.py` | its last steps |
+| `make_package.py`, `zip_package.py`, `share/` | the package to share, and its README and example |
+| `compare.py` | compares two runs, or a run with the package |
+| `review_failed.py` | plays the failed trials around their problem |
 
 Columns of the evidence (kg; no header): subject, recorded, static trial's plates summed, those of them over 10 kg, the
 largest plate, walking (median of the 3 highest single-leg stances), the range of those 3, number of stances.
